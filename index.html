@@ -115,8 +115,9 @@
   }
   .sec-rule{flex:1;height:1px;background:linear-gradient(90deg,var(--line),transparent)}
   .lead{
-    font-size:1.02rem;line-height:1.85;font-weight:300;
-    color:var(--paper-dim);margin:0;
+    font-size:1.15rem;line-height:1.8;font-weight:300;
+    color:var(--paper-dim);margin:18px 0 0;
+    max-width:38ch;
   }
   .lead strong{font-weight:500;color:var(--paper)}
 
@@ -251,58 +252,85 @@
 
   :focus-visible{outline:2px solid var(--paper);outline-offset:3px;border-radius:8px}
 
+  /* ---------- motion extras ---------- */
+  html{scroll-behavior:smooth}
+  .progress{
+    position:fixed;top:0;left:0;height:2px;width:0;z-index:40;pointer-events:none;
+    background:linear-gradient(90deg,var(--wine-lift),rgba(243,239,233,.92));
+    transition:width .12s linear;
+  }
+  .hero-media{
+    transform-style:preserve-3d;
+    transition:transform .4s var(--ease),box-shadow .4s var(--ease);
+  }
+  .js [data-flip]{
+    opacity:0;
+    transform:perspective(1000px) rotateX(-9deg) translateY(26px);
+    transform-origin:top center;
+    transition:opacity .55s var(--ease),transform .7s var(--ease),border-color .3s ease,box-shadow .3s ease;
+    transition-delay:calc(var(--i,0) * 85ms);
+  }
+  .js [data-flip].in{opacity:1;transform:none}
+  .card{transition:border-color .3s ease,box-shadow .3s ease}
+  .card:hover{border-color:rgba(243,239,233,.26);box-shadow:0 18px 40px -30px rgba(0,0,0,.9)}
+  .link:hover{transform:translateX(2px)}
+
   /* ---------- tablet ---------- */
   @media (min-width:600px){
     .wrap,.hero-copy,footer{max-width:640px}
-    .hero-media{aspect-ratio:3/4;max-height:56svh}
+    .hero-media{aspect-ratio:900/1279;max-height:74svh}
     .hero-copy{margin-top:-120px}
+    .lead{font-size:1.18rem}
   }
 
   /* ---------- desktop ---------- */
-  .page{display:block}
-  .col-left,.col-right{display:block}
   @media (min-width:900px){
-    .page{
+    .page{max-width:1200px;margin:0 auto;padding:40px 40px 0}
+    .hero{
       display:grid;
-      grid-template-columns:minmax(0,430px) minmax(0,1fr);
+      grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+      gap:56px;
+      align-items:center;
+    }
+    .hero-media{
+      aspect-ratio:900/1279;
+      max-height:none;
+      border-radius:6px;
+      box-shadow:0 40px 90px -50px rgba(0,0,0,.95);
+    }
+    .hero-copy{margin-top:0;padding:0;max-width:none}
+    h1{font-size:clamp(2.4rem,3.1vw,3.15rem);letter-spacing:-.03em}
+    .hero-line{font-size:1.12rem}
+    .lead{font-size:1.3rem;line-height:1.7;margin-top:22px;max-width:32ch}
+    .content{
+      display:grid;
+      grid-template-columns:minmax(0,1fr) minmax(0,1fr);
       gap:60px;
-      max-width:1160px;
-      margin:0 auto;
-      padding:44px 40px 0;
+      margin-top:60px;
       align-items:start;
     }
-    .col-left{position:sticky;top:44px}
-    .hero-media{aspect-ratio:4/5;max-height:56vh}
-    .hero-copy{margin-top:-64px;padding:0;max-width:none}
-    h1{font-size:2.55rem;letter-spacing:-.03em}
-    .wrap{max-width:none;margin:0;padding:0}
-    .about{margin-top:24px}
-    .col-right section{margin-top:0}
-    .col-right section + section{margin-top:36px}
-    .lead{font-size:1rem;line-height:1.8}
-    footer{max-width:1160px;padding:22px 40px calc(30px + env(safe-area-inset-bottom))}
-    .totop{right:28px;bottom:28px}
+    .content .wrap{max-width:none;padding:0;margin:0}
+    .content section + section{margin-top:0}
     .card + .card{margin-top:14px}
     .link{padding:15px 16px}
+    footer{max-width:1200px;padding:26px 40px calc(30px + env(safe-area-inset-bottom))}
+    .totop{right:28px;bottom:28px}
   }
   @media (min-width:1240px){
-    .page{grid-template-columns:minmax(0,460px) minmax(0,1fr);gap:72px}
-    h1{font-size:2.9rem}
+    .hero{gap:72px}
+    h1{font-size:3.35rem}
+    .lead{font-size:1.36rem}
   }
   @media (prefers-reduced-motion:reduce){
-    *,*::before,*::after{
-      animation-duration:.001ms !important;
-      animation-iteration-count:1 !important;
-      transition-duration:.001ms !important;
-    }
-    .js [data-reveal]{opacity:1;transform:none}
+    html{scroll-behavior:auto}
   }
 </style>
 </head>
 <body>
 
+<div class="progress" id="progress" aria-hidden="true"></div>
+
 <div class="page">
-<div class="col-left">
 
 <header class="hero">
   <div class="hero-media">
@@ -314,25 +342,20 @@
     <div class="hero-rule"></div>
     <p class="hero-line">Programmer &middot; AI &amp; Cybersecurity</p>
     <div class="hero-meta"><span>16 years old</span><span>Egypt</span></div>
+    <p class="lead">I'm Mohamed, a 16-year-old programmer from Egypt. I build software, and I make Arabic content about cybersecurity and AI &mdash; explaining in plain language how people actually get hacked, and how to close it.</p>
   </div>
 </header>
 
-<section class="wrap about" data-reveal>
-    <p class="lead">I'm Mohamed, a 16-year-old programmer from Egypt. I build software, and I make Arabic content about cybersecurity and AI &mdash; explaining in plain language how people actually get hacked, and how to close it.</p>
-</section>
-
-</div>
-
-<div class="col-right">
+<main class="content">
 
   <!-- CV -->
-  <section class="wrap" data-reveal>
+  <section class="wrap cv-sec">
     <div class="sec-head">
       <h2 class="sec-title">CV</h2>
       <span class="sec-rule"></span>
     </div>
 
-    <article class="card">
+    <article class="card" data-flip>
       <div class="card-top">
         <span class="card-ic">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.1 4.6 5 .6-3.7 3.4 1 4.9-4.4-2.5-4.4 2.5 1-4.9L4.9 8.2l5-.6z"/></svg>
@@ -344,7 +367,7 @@
       <div class="row"><span class="row-mark"></span><div class="row-body"><p class="row-title">Genuine passion for the field</p></div></div>
     </article>
 
-    <article class="card">
+    <article class="card" data-flip>
       <div class="card-top">
         <span class="card-ic">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-4 9 4-9 4z"/><path d="M7 11.5V16c0 1.4 2.2 2.5 5 2.5s5-1.1 5-2.5v-4.5"/></svg>
@@ -360,7 +383,7 @@
       </div>
     </article>
 
-    <article class="card">
+    <article class="card" data-flip>
       <div class="card-top">
         <span class="card-ic">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7.5" width="18" height="12" rx="2.5"/><path d="M9 7.5V6a1.5 1.5 0 011.5-1.5h3A1.5 1.5 0 0115 6v1.5"/><path d="M3 12.5h18"/></svg>
@@ -448,7 +471,7 @@
     </div>
   </section>
 
-</div>
+</main>
 </div>
 
 <footer>
@@ -466,7 +489,9 @@
   var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   /* scroll reveal */
-  var items = document.querySelectorAll("[data-reveal]");
+  var items = document.querySelectorAll("[data-reveal],[data-flip]");
+  var flips = document.querySelectorAll("[data-flip]");
+  for (var f = 0; f < flips.length; f++) flips[f].style.setProperty("--i", f % 3);
   if (!("IntersectionObserver" in window) || reduce) {
     for (var i = 0; i < items.length; i++) items[i].classList.add("in");
   } else {
@@ -480,6 +505,7 @@
 
   /* back to top */
   var toTop = document.getElementById("toTop");
+  var bar = document.getElementById("progress");
   var ticking = false;
   function onScroll(){
     if (ticking) return;
@@ -487,6 +513,11 @@
     window.requestAnimationFrame(function(){
       if (window.scrollY > 480) toTop.classList.add("show");
       else toTop.classList.remove("show");
+      var max = document.documentElement.scrollHeight - window.innerHeight;
+      var p = max > 0 ? window.scrollY / max : 0;
+      if (p < 0) p = 0;
+      if (p > 1) p = 1;
+      bar.style.width = (p * 100).toFixed(2) + "%";
       ticking = false;
     });
   }
@@ -495,6 +526,22 @@
   toTop.addEventListener("click", function(){
     window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
   });
+
+  /* photo tilt */
+  var heroImg = document.querySelector(".hero-media");
+  var fine = window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+  if (heroImg && fine && !reduce) {
+    heroImg.addEventListener("mousemove", function(e){
+      var r = heroImg.getBoundingClientRect();
+      var dx = (e.clientX - (r.left + r.width / 2)) / (r.width / 2);
+      var dy = (e.clientY - (r.top + r.height / 2)) / (r.height / 2);
+      dx = Math.max(-1, Math.min(1, dx));
+      dy = Math.max(-1, Math.min(1, dy));
+      heroImg.style.transform =
+        "perspective(1200px) rotateY(" + (dx * 2.6).toFixed(2) + "deg) rotateX(" + (-dy * 2.2).toFixed(2) + "deg)";
+    });
+    heroImg.addEventListener("mouseleave", function(){ heroImg.style.transform = ""; });
+  }
 
   /* copy phone */
   var btn = document.getElementById("copyBtn");
@@ -543,4 +590,4 @@
 })();
 </script>
 </body>
-  </html>
+    </html>
