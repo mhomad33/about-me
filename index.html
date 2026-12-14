@@ -251,9 +251,43 @@
 
   :focus-visible{outline:2px solid var(--paper);outline-offset:3px;border-radius:8px}
 
+  /* ---------- tablet ---------- */
   @media (min-width:600px){
-    .hero-media{aspect-ratio:900/1000;max-height:none}
-    .hero-copy{margin-top:-150px}
+    .wrap,.hero-copy,footer{max-width:640px}
+    .hero-media{aspect-ratio:3/4;max-height:56svh}
+    .hero-copy{margin-top:-120px}
+  }
+
+  /* ---------- desktop ---------- */
+  .page{display:block}
+  .col-left,.col-right{display:block}
+  @media (min-width:900px){
+    .page{
+      display:grid;
+      grid-template-columns:minmax(0,430px) minmax(0,1fr);
+      gap:60px;
+      max-width:1160px;
+      margin:0 auto;
+      padding:44px 40px 0;
+      align-items:start;
+    }
+    .col-left{position:sticky;top:44px}
+    .hero-media{aspect-ratio:4/5;max-height:56vh}
+    .hero-copy{margin-top:-64px;padding:0;max-width:none}
+    h1{font-size:2.55rem;letter-spacing:-.03em}
+    .wrap{max-width:none;margin:0;padding:0}
+    .about{margin-top:24px}
+    .col-right section{margin-top:0}
+    .col-right section + section{margin-top:36px}
+    .lead{font-size:1rem;line-height:1.8}
+    footer{max-width:1160px;padding:22px 40px calc(30px + env(safe-area-inset-bottom))}
+    .totop{right:28px;bottom:28px}
+    .card + .card{margin-top:14px}
+    .link{padding:15px 16px}
+  }
+  @media (min-width:1240px){
+    .page{grid-template-columns:minmax(0,460px) minmax(0,1fr);gap:72px}
+    h1{font-size:2.9rem}
   }
   @media (prefers-reduced-motion:reduce){
     *,*::before,*::after{
@@ -266,6 +300,9 @@
 </style>
 </head>
 <body>
+
+<div class="page">
+<div class="col-left">
 
 <header class="hero">
   <div class="hero-media">
@@ -280,11 +317,13 @@
   </div>
 </header>
 
-<main>
-
-  <section class="wrap" data-reveal>
+<section class="wrap about" data-reveal>
     <p class="lead">I'm Mohamed, a 16-year-old programmer from Egypt. I build software, and I make Arabic content about cybersecurity and AI &mdash; explaining in plain language how people actually get hacked, and how to close it.</p>
-  </section>
+</section>
+
+</div>
+
+<div class="col-right">
 
   <!-- CV -->
   <section class="wrap" data-reveal>
@@ -409,7 +448,8 @@
     </div>
   </section>
 
-</main>
+</div>
+</div>
 
 <footer>
   <span class="mono">Mohamed Sherif El&#8209;Mahalawy</span>
@@ -503,4 +543,4 @@
 })();
 </script>
 </body>
-      </html>
+  </html>
